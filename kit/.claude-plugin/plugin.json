@@ -1,0 +1,8 @@
+{
+  "name": "hana-daily-kit",
+  "version": "1.5.5",
+  "description": "하나캐피탈 부서 데일리 뉴스 사이트를 Claude로 만들고 텔레그램 채널로 배포하는 교육용 키트 (AX추진TFT)",
+  "author": {
+    "name": "하나캐피탈 AX추진TFT"
+  }
+}

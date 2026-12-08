@@ -1,0 +1,14 @@
+{
+ "indicators": [
+  {"id": "kr3y", "label": "국고채 3년", "group": "금리", "unit": "%", "decimals": 3, "change": "bp", "source": "한국은행 경제통계시스템(ECOS)", "fetch": {"type": "ecos", "table": "817Y002", "item": "010200000", "cycle": "D"}, "lo": 0.1, "hi": 15, "jump": 0.5},
+  {"id": "cd91", "label": "CD 91일", "group": "금리", "unit": "%", "decimals": 2, "change": "bp", "source": "한국은행 경제통계시스템(ECOS)", "fetch": {"type": "ecos", "table": "817Y002", "item": "010502000", "cycle": "D"}, "lo": 0.1, "hi": 15, "jump": 0.5},
+  {"id": "usdkrw", "label": "원/달러 환율", "group": "환율", "unit": "원", "decimals": 1, "change": "abs", "source": "한국은행 경제통계시스템(ECOS)", "fetch": {"type": "ecos", "table": "731Y001", "item": "0000001", "cycle": "D"}, "lo": 500, "hi": 3000, "jump_pct": 5},
+  {"id": "kospi", "label": "KOSPI", "group": "주가", "unit": "", "decimals": 2, "change": "pct", "source": "한국은행 경제통계시스템(ECOS)", "fetch": {"type": "ecos", "table": "802Y001", "item": "0001000", "cycle": "D"}, "lo": 100, "hi": 100000, "jump_pct": 20},
+  {"id": "kosdaq", "label": "KOSDAQ", "group": "주가", "unit": "", "decimals": 2, "change": "pct", "source": "한국은행 경제통계시스템(ECOS)", "fetch": {"type": "ecos", "table": "802Y001", "item": "0089000", "cycle": "D"}, "lo": 50, "hi": 100000, "jump_pct": 20},
+  {"id": "nasdaq", "label": "NASDAQ", "group": "주가", "unit": "", "decimals": 2, "change": "pct", "source": "FRED(NASDAQCOM)", "fetch": {"type": "fred", "series": "NASDAQCOM"}, "lo": 1000, "hi": 1000000, "jump_pct": 15}
+ ],
+ "sources": {
+   "한국은행 경제통계시스템(ECOS)": "https://ecos.bok.or.kr/",
+   "FRED(NASDAQCOM)": "https://fred.stlouisfed.org/series/NASDAQCOM"
+ }
+}
