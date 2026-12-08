@@ -1,0 +1,24 @@
+{
+ "schema": "ax-telegram/1",
+ "posts": {
+  "2026-12-08": {
+   "message_id": 2,
+   "hash": "dfe139637f164241",
+   "sent_at": "2026-12-08T17:46:59+09:00",
+   "edited_at": null
+  }
+ },
+ "check": {
+  "ok": true,
+  "bot": "@hc_direct_auto_daily_bot",
+  "chat": "@hc_direct_auto_daily",
+  "title": "다이렉트오토팀 Daily Newsletter",
+  "subscribers": 2,
+  "error": null,
+  "at": "2026-12-08T17:46:58+09:00"
+ },
+ "last": {
+  "at": "2026-12-08T17:46:59+09:00",
+  "result": "2026-12-08 게시"
+ }
+}
