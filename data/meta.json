@@ -7,7 +7,7 @@
  "team": "하나캐피탈 다이렉트오토팀",
  "news_title": "장기렌터카 현장 동향",
  "data_tab": false,
- "telegram": "",
+ "telegram": "hc_direct_auto_daily",
  "send_at": "08:00",
  "web_url": "https://aosoolt-hue.github.io/direct-auto-daily",
  "hub_url": ""

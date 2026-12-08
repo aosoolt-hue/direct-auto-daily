@@ -13,7 +13,7 @@ news_title: 장기렌터카 현장 동향
 
 site_url: "https://aosoolt-hue.github.io/direct-auto-daily"
 github_repo: "aosoolt-hue/direct-auto-daily"
-telegram: ""                   # 텔레그램 공개 채널 주소(예 finance_daily, @ 없이). 텔레그램 연결 단계에서 채움
+telegram: hc_direct_auto_daily
 short_url: ""                  # 무료 단축 링크(팀원 안내·QR용)
 data_tab: false                # 추적 탭(확장 시연) 사용 여부
 
