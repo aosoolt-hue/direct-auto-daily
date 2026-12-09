@@ -6,6 +6,12 @@
    "hash": "dfe139637f164241",
    "sent_at": "2026-12-08T17:46:59+09:00",
    "edited_at": null
+  },
+  "2026-12-10": {
+   "message_id": 3,
+   "hash": "4a4a0f82c4b5787a",
+   "sent_at": "2026-12-10T08:00:00+09:00",
+   "edited_at": null
   }
  },
  "check": {
@@ -13,12 +19,12 @@
   "bot": "@hc_direct_auto_daily_bot",
   "chat": "@hc_direct_auto_daily",
   "title": "다이렉트오토팀 Daily Newsletter",
-  "subscribers": 2,
+  "subscribers": 5,
   "error": null,
-  "at": "2026-12-08T17:46:58+09:00"
+  "at": "2026-12-10T07:17:58+09:00"
  },
  "last": {
-  "at": "2026-12-08T17:46:59+09:00",
-  "result": "2026-12-08 게시"
+  "at": "2026-12-10T08:00:00+09:00",
+  "result": "2026-12-10 게시"
  }
 }
