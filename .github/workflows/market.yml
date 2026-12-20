@@ -1,0 +1,51 @@
+# 시장 지표 수집 — 평일 06:40(KST)에 ECOS·FRED에서 최근 2주치 지표를 받아 data/market.json에 합친다. (kit/scripts/market_fetch.py)
+# 07:10 Claude 발행 작업보다 먼저 돌아, 발행 때는 이미 최신 지표가 들어 있다. 받은 값은 market.py가 검사한 뒤에만 합친다.
+# 어느 날 실패해도 다음 실행이 최근 2주치를 다시 받아 채운다. 실패하면 GitHub가 저장소 주인에게 메일을 보낸다.
+name: 시장 지표 수집
+
+on:
+  schedule:
+    - cron: "40 21 * * 0-4"   # UTC 일~목 21:40 = KST 월~금 06:40
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    if: github.repository != 'ingstats/daily-template'   # 템플릿 자체에서는 돌지 않음
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 수집
+        id: run
+        run: |
+          set +e
+          python3 kit/scripts/market_fetch.py
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+          python3 kit/scripts/market.py status
+      - name: 기록
+        run: |
+          git config user.name "team-daily-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/market.json
+          if git diff --cached --quiet; then echo "바뀐 값 없음"; exit 0; fi
+          git commit -q -m "시장 지표 수집 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin HEAD:main && exit 0
+            sleep 5
+          done
+          exit 1
+      - name: 결과
+        if: steps.run.outputs.code != '0'
+        run: |
+          echo "::error::일부 지표를 받지 못했거나 검사에서 문제가 나왔습니다. 위 '수집' 단계의 '문제:' 줄을 확인하세요."
+          exit 1
