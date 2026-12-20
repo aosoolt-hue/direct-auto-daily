@@ -20,18 +20,18 @@ from pathlib import Path
 
 ROOT = next(p for p in Path(__file__).resolve().parents if (p / "data").is_dir())
 MARKET_PY = ROOT / "kit" / "scripts" / "market.py"
-UA = {"User-Agent": "team-daily-market/1.0"}
+UA = {"User-Agent": "Mozilla/5.0 (compatible; team-daily-market/1.0)", "Accept": "*/*"}
 
 
 def get(url: str) -> str:
     last = None
-    for i in range(3):
+    for i in range(4):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=90) as r:
                 return r.read().decode("utf-8")
-        except Exception as e:  # 네트워크 일시 오류는 세 번까지 다시 시도
+        except Exception as e:  # 네트워크 일시 오류는 네 번까지 시도(FRED는 응답이 느릴 때가 있음)
             last = e
-            time.sleep(3 * (i + 1))
+            time.sleep(10 * (i + 1))
     raise RuntimeError(f"읽기 실패: {last}")
 
 

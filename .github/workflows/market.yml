@@ -19,7 +19,7 @@ jobs:
   fetch:
     if: github.repository != 'ingstats/daily-template'   # 템플릿 자체에서는 돌지 않음
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
